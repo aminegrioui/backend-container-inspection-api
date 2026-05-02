@@ -9,12 +9,14 @@ import com.amine.containerinspectionapi.dtos.PythonAnalysisResponseDto;
 import com.amine.containerinspectionapi.model.Prediction;
 import com.amine.containerinspectionapi.model.PredictionStatus;
 import com.amine.containerinspectionapi.repository.PredictionRepository;
+import jakarta.annotation.PostConstruct;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -36,6 +38,14 @@ public class PredictionService {
     @Value("${app.upload.dir}")
     private String uploadDir;
 
+
+    @PostConstruct
+    public void init() {
+        File dir = new File(uploadDir);
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+    }
     public PredictionService(
             PredictionRepository repository,
             PythonAnalysisClient pythonClient) {
